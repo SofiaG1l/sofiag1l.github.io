@@ -1,5 +1,9 @@
 # Sofia Gil-Clavel's website
 
+**AI disclosure** This is my new website! The first template was created by Claude using the prompt:
+
+> "Hi Claude. This is my current personal website: https://www.sofiagilclavel.com/. As you can see, it is kind of simple and outdated. Could you make some suggestions to improve it? It would be great if you can draft/build a new website with all your feedback. Feel free to build it using Hugo. This way you can show me some screenshots of it."
+
 This guide shows where everything is and how to change it. The site is built with [Hugo](https://gohugo.io/), which turns the text files in this folder into web pages.
 
 **I want to…**
