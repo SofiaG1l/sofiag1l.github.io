@@ -1,0 +1,8 @@
+{{- /* Turns category names into ids, and stops the build on an unknown name. Input: dict "names" "where" */ -}}
+{{- $out := slice -}}
+{{- $where := .where -}}
+{{- range .names -}}
+  {{- with index (where hugo.Data.categories "name" .) 0 -}}{{- $out = $out | append .id -}}
+  {{- else -}}{{- errorf "Unknown category %q in %s. Use a name from data/categories.yaml." . $where -}}{{- end -}}
+{{- end -}}
+{{- return $out -}}

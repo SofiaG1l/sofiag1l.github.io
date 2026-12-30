@@ -1,0 +1,4 @@
+{{- /* Language codes of a post, main one first: those in "languages", plus any es.md, en.md or nl.md in its folder. */ -}}
+{{- $codes := .Params.languages | default (slice "en") -}}
+{{- range .Resources.ByType "page" -}}{{- $codes = $codes | append (path.BaseName .Name) -}}{{- end -}}
+{{- return uniq $codes -}}

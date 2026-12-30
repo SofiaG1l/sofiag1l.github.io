@@ -1,0 +1,5 @@
+{{ define "main" }}{{ partial "head.html" (dict "Title" .Title "Params" (dict "lead" .Params.blurb) "Cats" .Params.categories "Path" .File.Path) }}
+{{ if .Params.art }}<div class="wrap"><div class="art wide">{{ partial (printf "art-%s.html" .Params.art) . }}</div></div>
+{{ else if or .Params.thumbnail (.Resources.GetMatch "thumbnail.*") }}<div class="wrap"><div class="art wide">{{ partial "thumbnail.html" . }}</div></div>{{ end }}
+<div class="wrap split page"><dl>{{ range .Params.facts }}<dt>{{ index . 0 }}</dt><dd>{{ index . 1 | markdownify }}</dd>{{ end }}</dl><div class="prose">{{ .Content }}</div></div>
+{{ end }}

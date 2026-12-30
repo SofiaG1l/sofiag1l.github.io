@@ -1,0 +1,19 @@
+{{- /* One row per main category, one column per year, one dot per output. Filled = lead author. Dashed = working paper or preprint. */ -}}
+{{ $pubs := partial "publications.html" . }}
+{{ $early := slice "working paper" "preprint" }}{{ $hasEarly := false }}
+{{ range $pubs }}{{ if in $early (lower .kind) }}{{ $hasEarly = true }}{{ end }}{{ end }}
+{{ with resources.Get "css/timeline.css" | minify }}<style>{{ .Content | safeCSS }}</style>{{ end }}
+{{ $years := seq (index (last 1 $pubs) 0).year (index $pubs 0).year }}
+<div class="tl" style="--n:{{ len $years }}">
+  {{ range hugo.Data.categories }}{{ $t := . }}
+  <a class="tl-name" href="{{ "publications/" | relURL }}#{{ .id }}">{{ .name }}</a>
+  <div class="tl-row">
+    {{ range $years }}<div class="tl-cell">
+      {{ range where $pubs "year" . }}{{ if eq (index .categories 0) $t.name }}<a class="dot{{ if .lead }} lead{{ end }}{{ if in $early (lower .kind) }} early{{ end }}" href="{{ "publications/" | relURL }}#{{ .title | anchorize }}" aria-label="{{ .title }} ({{ .year }})"><span class="tip">{{ .title }}<small>{{ .kind }}, {{ .year }}</small></span></a>{{ end }}{{ end }}
+    </div>{{ end }}
+  </div>
+  {{ end }}
+  <span></span>
+  <div class="tl-row tl-years" aria-hidden="true">{{ range $years }}<span><b>20</b>{{ substr (string .) 2 }}</span>{{ end }}</div>
+</div>
+<p class="key"><i class="dot lead"></i> Lead author <i class="dot"></i> Co-author{{ if $hasEarly }} <i class="dot early"></i> Working paper or preprint{{ end }}</p>

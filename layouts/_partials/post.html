@@ -1,0 +1,46 @@
+{{- /*
+  The page of one post or research project. Writing and Research both use it.
+  The main text is index.md. A translation is a file in the same folder named after its language, e.g. es.md.
+  Projects show their "status" where posts show the date.
+*/ -}}
+{{ $post := . }}
+{{ $main := index (.Params.languages | default (slice "en")) 0 }}
+{{ $versions := slice (dict "lang" $main "page" . "first" true) }}
+{{ range .Resources.ByType "page" }}{{ $versions = $versions | append (dict "lang" (path.BaseName .Name) "page" . "first" false) }}{{ end }}
+{{ $names := dict "en" "English" "es" "Español" "nl" "Nederlands" }}
+{{ $many := gt (len $versions) 1 }}
+{{ with resources.Get "css/language.css" | minify }}<style>{{ .Content | safeCSS }}</style>{{ end }}
+<article>
+{{ $picture := partial "has-thumbnail.html" . }}
+<div class="wrap posthead"{{ if not $picture }} style="display:block"{{ end }}>
+  <div>
+    {{ if $many }}<div class="langs" role="group" aria-label="Language / Idioma" hidden>{{ range $versions }}<button type="button" lang="{{ .lang }}" data-set-lang="{{ .lang }}" aria-pressed="{{ .first }}">{{ index $names .lang | default .lang }}</button>{{ end }}</div>{{ end }}
+    {{ partial "cat-links.html" (dict "names" .Params.categories "where" .File.Path "base" (printf "%s/" .Section | relURL)) }}
+    {{ range $versions }}<div lang="{{ .lang }}" data-version="{{ .lang }}">
+      <h1>{{ .page.Title }}</h1>
+      <p class="role">{{ .page.Params.blurb }}</p>
+      <p class="venue">{{ if eq $post.Section "research" }}{{ .page.Params.status | default $post.Params.status }}{{ else }}{{ partial "post-date.html" (dict "date" $post.Date "minutes" .page.ReadingTime "lang" .lang) }}{{ if not $many }}, {{ partial "languages.html" $post }}{{ end }}{{ end }}</p>
+    </div>{{ end }}
+  </div>
+  {{ if $picture }}<div class="art">{{ partial "thumbnail.html" . }}</div>{{ end }}
+</div>
+{{ range $versions }}
+{{ $facts := .page.Params.facts }}{{ $toc := .page.Params.toc }}
+{{ $content := .page.Content }}{{ $contents := .page.TableOfContents }}
+{{ if not .first }}{{- /* Keep section links apart from those of the main text */ -}}
+  {{ $id := printf ` id="%s-` .lang }}{{ $href := printf `href="#%s-` .lang }}
+  {{ $content = $content | replaceRE ` id="` $id | replaceRE `href="#` $href | safeHTML }}
+  {{ $contents = $contents | replaceRE `href="#` $href | safeHTML }}
+{{ end }}
+<div class="wrap split page post{{ if not (or $facts $toc) }} plain{{ end }}" lang="{{ .lang }}" data-version="{{ .lang }}">
+  {{ if or $facts $toc }}<aside>
+    {{ with $facts }}<dl>{{ range . }}<dt>{{ index . 0 }}</dt><dd>{{ index . 1 | markdownify }}</dd>{{ end }}</dl>{{ end }}
+    {{ if $toc }}{{ $label := index (dict "es" "En esta página" "nl" "Op deze pagina") .lang | default "On this page" }}<nav class="toc" aria-label="{{ $label }}"><p>{{ $label }}</p>{{ $contents }}</nav>{{ end }}
+  </aside>{{ end }}
+  <div class="prose"{{ if not $picture }} style="margin-inline:0"{{ end }}>{{ $content }}</div>
+</div>{{ end }}
+{{ if $many }}{{ with resources.Get "js/language.js" | minify }}<script>{{ .Content | safeJS }}</script>{{ end }}{{ end }}
+</article>
+{{ $more := where (where (where site.RegularPages "Section" .Section) "Params.categories" "intersect" .Params.categories) "File.Path" "ne" .File.Path }}
+{{ if eq .Section "research" }}{{ $more = $more.ByWeight }}{{ else }}{{ $more = $more.ByDate.Reverse }}{{ end }}
+{{ $section := .Section }}{{ with first 3 $more }}<section class="wrap more"><h2>Related {{ $section }}</h2><ul class="posts">{{ range . }}{{ partial "post-card.html" . }}{{ end }}</ul></section>{{ end }}

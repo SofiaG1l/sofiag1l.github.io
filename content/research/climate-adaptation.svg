@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 500">
+<rect width="800" height="500" fill="#ffd9a0"/><circle cx="640" cy="110" r="52" fill="#f2a53c"/>
+<path d="M0 235C150 185 300 200 430 235S690 260 800 215V500H0Z" fill="#3f8a63"/>
+<g fill="#2f6b4c"><path d="M0 300L250 222L300 226L70 420L0 440Z"/><path d="M150 420L345 230L385 233L300 420Z"/><path d="M380 420L425 236L462 240L500 420Z"/></g>
+<g fill="#f2a53c"><path d="M70 420L300 226L322 228L110 420Z"/><path d="M300 420L385 233L405 234L345 420Z"/></g>
+<path d="M590 250V178L650 132L710 178V250Z" fill="#fff7ea"/><path d="M574 186L650 124L726 186L714 200L650 148L586 200Z" fill="#b01e68"/><rect x="636" y="196" width="30" height="54" fill="#2b1736"/>
+<g fill="#2b1736"><rect x="600" y="248" width="10" height="112"/><rect x="645" y="248" width="10" height="112"/><rect x="690" y="248" width="10" height="112"/><rect x="580" y="246" width="140" height="10"/></g>
+<path d="M0 392Q50 366 100 392T200 392T300 392T400 392T500 392T600 392T700 392T800 392V500H0Z" fill="#4b9bb0" transform="translate(0 -62)"/>
+<path d="M-50 392Q0 366 50 392T150 392T250 392T350 392T450 392T550 392T650 392T750 392T850 392V500H-50Z" fill="#1f5b78"/>
+</svg>

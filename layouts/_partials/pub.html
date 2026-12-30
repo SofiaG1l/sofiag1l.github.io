@@ -1,0 +1,6 @@
+<li id="{{ .title | anchorize }}" data-cats="{{ delimit (partial "cat-ids.html" (dict "names" .categories "where" .title)) " " }}">
+  <h3><a href="{{ .url }}">{{ .title }}</a></h3>
+  {{ with .authors }}<p>{{ . | markdownify }}</p>{{ end }}
+  <p class="venue">{{ .kind }}{{ with .venue }}, {{ . }}{{ end }}{{ if .showYear }}, {{ .year }}{{ end }}</p>
+  {{ partial "cat-links.html" (dict "names" .categories "where" .title "base" ("publications/" | relURL)) }}
+</li>

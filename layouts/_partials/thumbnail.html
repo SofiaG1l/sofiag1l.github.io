@@ -1,0 +1,46 @@
+{{- /*
+  Picks the thumbnail of a post or project, in this order:
+  1. "thumbnail" in its settings: a web address (https://...) or the name of an image file.
+     The file can be in the page's own folder, next to its .md file, or in assets/images/.
+  2. a file called thumbnail.jpg, .png, .webp or .svg in its own folder
+  3. an image next to its .md file with the same name, e.g. optima.jpg for optima.md
+  4. the drawing named in "art", e.g. game for layouts/_partials/art-game.html
+  5. a flower tile, so the grid stays complete
+  Web images are downloaded when the site is built, then resized and served from this site.
+  If the download fails, visitors' browsers load the image from the original address.
+*/ -}}
+{{- $alt := .Params.thumbnail_alt | default "" -}}
+{{- $set := .Params.thumbnail | default "" -}}
+{{- $where := .File.Path -}}
+{{- $beside := slice }}{{ with .Parent }}{{ $beside = .Resources.ByType "image" }}{{ end -}}
+{{- $img := "" }}{{ $link := "" -}}
+{{- if hasPrefix (lower $set) "http" -}}
+  {{- $got := try (resources.GetRemote $set) -}}
+  {{- if $got.Err -}}
+    {{- warnf "Could not download the thumbnail of %s, so the page links to it instead: %s" $where $set -}}
+    {{- $link = $set -}}
+  {{- else if not $got.Value -}}
+    {{- warnf "There is no image at the thumbnail address of %s: %s" $where $set -}}
+  {{- else if ne $got.Value.MediaType.MainType "image" -}}
+    {{- warnf "The thumbnail of %s is a web page, not an image: %s" $where $set -}}
+  {{- else -}}{{- $img = $got.Value -}}{{- end -}}
+{{- else if $set -}}
+  {{- with or (.Resources.Get $set) (and $beside ($beside.Get $set)) (resources.Get $set) (resources.Get (path.Join "images" $set)) }}{{ $img = . }}{{ else }}{{ warnf "The thumbnail of %s was not found: %s" $where $set }}{{ end -}}
+{{- else -}}
+  {{- with or (.Resources.GetMatch "thumbnail.*") (and $beside ($beside.GetMatch (printf "%s.*" .File.ContentBaseName))) }}{{ $img = . }}{{ end -}}
+{{- end -}}
+{{- if $link -}}
+  <img src="{{ $link }}" width="800" height="500" alt="{{ $alt }}" referrerpolicy="no-referrer">
+{{- else if $img -}}
+  {{- if eq $img.MediaType.SubType "svg" -}}
+  <img src="data:image/svg+xml;base64,{{ $img.Content | base64Encode }}" width="800" height="500" alt="{{ $alt }}">
+  {{- else if in (slice "jpeg" "png" "webp" "gif" "bmp" "tiff") $img.MediaType.SubType -}}
+  {{- $s := $img.Fill "800x500 center webp" }}{{ $l := $img.Fill "1600x1000 center webp" -}}
+  <img src="{{ $s.RelPermalink }}" srcset="{{ $s.RelPermalink }} 800w, {{ $l.RelPermalink }} 1600w" sizes="(max-width: 760px) 100vw, 560px" width="800" height="500" alt="{{ $alt }}">
+  {{- else -}}
+  <img src="{{ $img.RelPermalink }}" width="800" height="500" alt="{{ $alt }}">
+  {{- end -}}
+{{- else if .Params.art -}}{{ partial (printf "art-%s.html" .Params.art) . }}
+{{- else -}}
+<svg viewBox="0 0 800 500" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><rect width="800" height="500" fill="#f7cfdf"/>{{ range slice "250 300 10 2.2 #b01e68" "560 200 50 2.6 #d42a78" "430 440 80 1.4 #8a0d4b" }}{{ $p := split . " " }}<g transform="translate({{ index $p 0 }} {{ index $p 1 }}) rotate({{ index $p 2 }}) scale({{ index $p 3 }})">{{ range slice 0 120 240 }}<path transform="rotate({{ . }})" d="M0 4C-44-14-46-60 0-94C46-60 44-14 0 4Z" fill="{{ index $p 4 }}"/>{{ end }}<circle r="9" fill="#fff6dc"/></g>{{ end }}</svg>
+{{- end -}}

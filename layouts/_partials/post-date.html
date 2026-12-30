@@ -1,0 +1,4 @@
+{{- /* Date and reading time in the language of the text. Input: dict "date" "minutes" "lang" */ -}}
+{{- $months := slice "enero" "febrero" "marzo" "abril" "mayo" "junio" "julio" "agosto" "septiembre" "octubre" "noviembre" "diciembre" -}}
+{{- if eq .lang "es" -}}{{ .date.Day }} de {{ index $months (sub (int .date.Month) 1) }} de {{ .date.Year }}, {{ .minutes }} min de lectura
+{{- else -}}{{ .date.Format "2 January 2006" }}, {{ .minutes }} min read{{- end -}}

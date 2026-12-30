@@ -1,0 +1,9 @@
+{{ define "main" }}{{ partial "head.html" . }}
+{{ $pubs := partial "publications.html" . }}
+{{ $years := slice }}{{ $cats := slice }}{{ range $pubs }}{{ $years = $years | append .year }}{{ $cats = union $cats .categories }}{{ end }}
+<div class="wrap">
+{{ partial "filter.html" $cats }}
+{{ range uniq $years }}{{ $y := . }}<section class="split year"><h2>{{ $y }}</h2><ul class="pubs">{{ range where $pubs "year" $y }}{{ partial "pub.html" . }}{{ end }}</ul></section>{{ end }}
+<p>Citation counts and new work are on <a href="{{ site.Params.scholar }}">Google Scholar</a>.</p>
+</div>
+{{ partial "filter-script.html" . }}{{ end }}

@@ -1,0 +1,9 @@
+{{ $url := .Params.external | default .RelPermalink }}
+<li data-cats="{{ delimit (partial "cat-ids.html" (dict "names" .Params.categories "where" .File.Path)) " " }}">
+  {{ if partial "has-thumbnail.html" . }}<a class="art" href="{{ $url }}" tabindex="-1" aria-hidden="true">{{ partial "thumbnail.html" . }}</a>{{ end }}
+  {{ partial "cat-links.html" (dict "names" .Params.categories "where" .File.Path "base" (printf "%s/" .Section | relURL)) }}
+  {{ $lang := index (.Params.languages | default (slice "en")) 0 }}
+  <h2 lang="{{ $lang }}"><a href="{{ $url }}">{{ .Title }}</a></h2>
+  <p lang="{{ $lang }}">{{ .Params.blurb }}</p>
+  <p class="venue">{{ if eq .Section "research" }}{{ .Params.status }}{{ if gt (len (partial "post-languages.html" .)) 1 }}, {{ partial "languages.html" . }}{{ end }}{{ else }}{{ .Date.Format "January 2006" }}, {{ partial "languages.html" . }}{{ end }}</p>
+</li>

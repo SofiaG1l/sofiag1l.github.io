@@ -1,0 +1,17 @@
+{{- /* Bougainvillea illustration, shown until a portrait photo is set in hugo.toml. */ -}}
+<svg viewBox="0 0 480 560" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+  <defs>
+    <linearGradient id="wall" x1="0" y1="0" x2="0.4" y2="1"><stop offset="0" stop-color="#ffd9a0"/><stop offset="1" stop-color="#f9b87c"/></linearGradient>
+    <linearGradient id="br" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ef4b93"/><stop offset="1" stop-color="#b3125e"/></linearGradient>
+    <linearGradient id="br2" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#d42a78"/><stop offset="1" stop-color="#8a0d4b"/></linearGradient>
+    <g id="leaf"><path d="M0 0C-24-20-24-58 0-88C24-58 24-20 0 0Z" fill="#2f6b4c"/><path d="M0 0C24-20 24-58 0-88Z" fill="#245640"/></g>
+    <g id="fa">{{ range slice 0 120 240 }}<g transform="rotate({{ . }})"><path d="M0 4C-44-14-46-60 0-94C46-60 44-14 0 4Z" fill="url(#br)"/><path d="M0 4C44-14 46-60 0-94Z" fill="#7d0a45" opacity=".16"/><path d="M0 0V-80M0-22L-20-46M0-22L20-46M0-42L-14-62M0-42L14-62" fill="none" stroke="#8a0d4b" stroke-opacity=".4" stroke-width="1.6"/></g>{{ end }}{{ range slice 60 180 300 }}<g transform="rotate({{ . }})"><path d="M0 0V-22" stroke="#f7c6d9" stroke-width="5" stroke-linecap="round"/><circle cy="-25" r="7" fill="#fff6dc"/><circle cy="-25" r="2.4" fill="#e9b13b"/></g>{{ end }}</g>
+    <g id="fb">{{ range slice 0 120 240 }}<path transform="rotate({{ . }})" d="M0 4C-44-14-46-60 0-94C46-60 44-14 0 4Z" fill="url(#br2)"/>{{ end }}</g>
+  </defs>
+  <rect width="480" height="560" fill="url(#wall)"/>
+  <g fill="#c96f4a" opacity=".3" transform="translate(-34 40)">{{ range slice "330 110 12 1" "420 170 75 1.05" "260 200 40 .8" "370 290 -14 1.05" "330 270 70 .85" "315 370 55 .6" "200 95 80 .6" "110 45 20 .42" }}{{ $p := split . " " }}<g transform="translate({{ index $p 0 }} {{ index $p 1 }}) rotate({{ index $p 2 }}) scale({{ index $p 3 }})">{{ range slice 0 120 240 }}<path transform="rotate({{ . }})" d="M0 4C-44-14-46-60 0-94C46-60 44-14 0 4Z"/>{{ end }}</g>{{ end }}</g>
+  <path d="M500 470C420 400 430 260 340 180S180 60 60 40" fill="none" stroke="#5a3a35" stroke-width="7" stroke-linecap="round"/>
+  {{ range slice "150 70 -70 1" "215 160 -110 1" "255 260 -130 1.1" "330 400 -150 1.1" "420 440 170 1" "90 50 -100 .8" "300 60 10 1" "460 120 50 1.1" "380 480 -170 .9" "200 50 200 .8" }}{{ $p := split . " " }}<use href="#leaf" transform="translate({{ index $p 0 }} {{ index $p 1 }}) rotate({{ index $p 2 }}) scale({{ index $p 3 }})"/>{{ end }}
+  {{ range slice "400 60 20 .9" "250 100 50 .75" "450 260 10 1" "330 270 70 .85" "400 400 40 .75" "160 50 10 .55" }}{{ $p := split . " " }}<use href="#fb" transform="translate({{ index $p 0 }} {{ index $p 1 }}) rotate({{ index $p 2 }}) scale({{ index $p 3 }})"/>{{ end }}
+  {{ range slice "330 110 12 1" "420 170 75 1.05" "260 200 40 .8" "370 290 -14 1.05" "455 360 30 .95" "200 95 80 .6" "315 370 55 .6" "110 45 20 .42" }}{{ $p := split . " " }}<use href="#fa" transform="translate({{ index $p 0 }} {{ index $p 1 }}) rotate({{ index $p 2 }}) scale({{ index $p 3 }})"/>{{ end }}
+</svg>

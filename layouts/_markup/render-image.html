@@ -1,0 +1,7 @@
+{{- /* ![alt](file.jpg "Caption"): resizes images from the post's folder and shows the title as a caption. */ -}}
+{{- $src := .Destination | safeURL -}}
+{{- with .PageInner.Resources.Get .Destination -}}
+  {{- $src = .RelPermalink -}}
+  {{- if and (ne .MediaType.SubType "svg") (gt .Width 1400) -}}{{- $src = (.Resize "1400x webp").RelPermalink -}}{{- end -}}
+{{- end -}}
+<figure><img src="{{ $src }}" alt="{{ .PlainText }}" loading="lazy">{{ with .Title }}<figcaption>{{ . | markdownify }}</figcaption>{{ end }}</figure>

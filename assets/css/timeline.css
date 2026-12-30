@@ -1,0 +1,4 @@
+/* Working papers and preprints on the home page timeline: a dashed outline, with a filled centre for the lead author. */
+.dot.early{border:3px dashed #f58bb8;background:none}
+.dot.early.lead{background:radial-gradient(circle,#f58bb8 0 6px,transparent 6.5px)}
+.key{flex-wrap:wrap}.key .dot.early{width:22px;height:22px;border-width:2.5px}

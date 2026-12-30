@@ -1,0 +1,1 @@
+{{ with resources.Get "js/filter.js" | minify }}<script>{{ .Content | safeJS }}</script>{{ end }}

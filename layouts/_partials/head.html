@@ -1,0 +1,2 @@
+{{- $cats := "" }}{{ if reflect.IsMap . }}{{ $cats = .Cats }}{{ end -}}
+<div class="wrap title">{{ with $cats }}{{ partial "cat-links.html" (dict "names" . "where" $.Path "base" ("research/" | relURL)) }}{{ end }}<h1>{{ .Title }}</h1>{{ with .Params.lead }}<p class="role">{{ . }}</p>{{ end }}</div>

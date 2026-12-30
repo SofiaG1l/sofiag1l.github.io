@@ -1,0 +1,2 @@
+{{- $names := dict "en" "English" "es" "Spanish" "nl" "Dutch" -}}
+{{- $out := slice }}{{ range partial "post-languages.html" . }}{{ $out = $out | append (index $names . | default .) }}{{ end }}{{ delimit $out " and " -}}

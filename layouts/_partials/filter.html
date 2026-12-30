@@ -1,0 +1,3 @@
+{{- /* Filter buttons for the categories in use on a page. Input: list of category names */ -}}
+{{- $used := uniq . -}}
+<div class="filter" role="group" aria-label="Filter by category" hidden><button type="button" data-f="" aria-pressed="true">All</button>{{ range hugo.Data.categories }}{{ if in $used .name }}<button type="button" data-f="{{ .id }}" aria-pressed="false">{{ .name }}</button>{{ end }}{{ end }}</div>

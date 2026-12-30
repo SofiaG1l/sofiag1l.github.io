@@ -1,0 +1,8 @@
+# The categories used in Research, Publications, Teaching and Writing.
+# "name" is what you type in a page and what visitors see. "id" is used in links.
+# Filter buttons follow this order. To rename one, change it here and in the pages that use it.
+- {id: ai, name: AI and society}
+- {id: climate, name: Climate}
+- {id: digital, name: Digital society}
+- {id: migration, name: Migration and family}
+- {id: methods, name: Methods}

@@ -1,0 +1,25 @@
+{{- /*
+  All publications, newest first. They come from two places:
+  1. "publications" in the settings of a research project (content/research/)
+  2. data/publications.yaml
+  If one is in both, it is listed once and the project's version is used.
+  Anything missing there is taken from data/publications.yaml, then from the project itself.
+*/ -}}
+{{- $file := hugo.Data.publications | default slice -}}
+{{- $all := slice }}{{ $seen := slice -}}
+{{- range $page := (where site.RegularPages "Section" "research").ByWeight -}}
+  {{- range $entry := .Params.publications -}}
+    {{- if not $entry.year }}{{ errorf "A publication in %s has no year. Add a line such as year: 2027." $page.File.Path }}{{ end -}}
+    {{- $pub := merge (dict "title" $page.Title "categories" $page.Params.categories "kind" "Article" "url" $page.RelPermalink) $entry -}}
+    {{- $keys := partial "publication-keys.html" $pub -}}
+    {{- if not (intersect $keys $seen) -}}
+      {{- range $file }}{{ if intersect $keys (partial "publication-keys.html" .) }}{{ $pub = merge $pub . $entry }}{{ end }}{{ end -}}
+      {{- $seen = $seen | append $keys -}}
+      {{- $all = $all | append (slice (merge $pub (dict "year" (int $pub.year)))) -}}
+    {{- end -}}
+  {{- end -}}
+{{- end -}}
+{{- range $file -}}
+  {{- if not (intersect (partial "publication-keys.html" .) $seen) }}{{ $all = $all | append (slice .) }}{{ end -}}
+{{- end -}}
+{{- return sort $all "year" "desc" -}}

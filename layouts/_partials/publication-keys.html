@@ -1,0 +1,5 @@
+{{- /* Used to spot the same publication in two places: same link, or same title, type and year. */ -}}
+{{- $url := lower (.url | default "") | replaceRE `^https?://(www\.|dx\.)?` "" | strings.TrimSuffix "/" -}}
+{{- $keys := slice (printf "%s|%s|%v" (anchorize .title) (lower (.kind | default "article")) .year) -}}
+{{- with $url }}{{ $keys = $keys | append . }}{{ end -}}
+{{- return $keys -}}

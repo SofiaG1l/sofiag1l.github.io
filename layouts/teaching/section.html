@@ -1,0 +1,13 @@
+{{ define "main" }}{{ partial "head.html" . }}
+{{ $cats := slice }}{{ range .Params.groups }}{{ range .items }}{{ $cats = union $cats .categories }}{{ end }}{{ end }}
+<div class="wrap">
+{{ partial "filter.html" $cats }}
+{{ range .Params.groups }}<section class="split year"><h2>{{ .name }}</h2><ul class="pubs">{{ range .items }}
+<li data-cats="{{ delimit (partial "cat-ids.html" (dict "names" .categories "where" .title)) " " }}">
+  <h3>{{ if .url }}<a href="{{ .url }}">{{ .title }}</a>{{ else }}{{ .title }}{{ end }}</h3>
+  <p class="venue">{{ .details }}</p>
+  {{ partial "cat-links.html" (dict "names" .categories "where" .title "base" ("teaching/" | relURL)) }}
+</li>{{ end }}</ul></section>{{ end }}
+{{ .Content }}
+</div>
+{{ partial "filter-script.html" . }}{{ end }}

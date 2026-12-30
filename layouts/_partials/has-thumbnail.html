@@ -1,0 +1,2 @@
+{{- /* False when the settings of a post or project say "thumbnail: none". */ -}}
+{{- return not (in (slice "none" "no" "false") (lower (printf "%v" .Params.thumbnail))) -}}

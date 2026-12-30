@@ -1,0 +1,4 @@
+---
+title: Publications
+aliases: [/about/]
+---

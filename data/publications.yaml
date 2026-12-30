@@ -1,0 +1,145 @@
+# One entry per output, newest first. Categories come from categories.yaml;
+# the first one is the main one and decides the row on the home page timeline.
+# lead: true  = first or sole author (a filled dot on the home page)
+# selected: true = also shown on the home page
+- title: "The AI Dilemma"
+  year: 2026
+  categories: [AI and society]
+  kind: Serious game
+  lead: true
+  authors: "Helm, J., Klink, A., Nusch, S., Wolf, M., Bekebrede, G., Mittal, A., & **Gil-Clavel, S.**"
+  venue: "Zenodo"
+  url: "https://doi.org/10.5281/zenodo.20160185"
+  selected: true
+- title: "Incremental and transformational climate change adaptation factors in agriculture worldwide: A comparative analysis using natural language processing"
+  year: 2025
+  categories: [Climate, Methods]
+  kind: Article
+  lead: true
+  authors: "**Gil-Clavel, S.**, Wagenblast, T., & Filatova, T."
+  venue: "PLOS ONE, 20(3), e0318784"
+  url: "https://doi.org/10.1371/journal.pone.0318784"
+  selected: true
+- title: "Patterns in reported adaptation constraints: Insights from peer-reviewed literature on floods and sea-level rise"
+  year: 2025
+  categories: [Climate]
+  kind: Review
+  lead: true
+  authors: "**Gil-Clavel, S.**, Wagenblast, T., Akkerman, J., & Filatova, T."
+  venue: "Current Opinion in Environmental Sustainability, 72, 101502"
+  url: "https://doi.org/10.1016/j.cosust.2024.101502"
+  selected: true
+- title: "The hybridity of inclusive resilience: Organisational levels, tensions and fixes in Rotterdam"
+  year: 2025
+  categories: [Climate]
+  kind: Article
+  authors: "Benítez-Ávila, C. A., **Gil-Clavel, S.**, & Copeland, S."
+  venue: "Urban Studies"
+  url: "https://doi.org/10.1177/00420980251337388"
+- title: "Does Twitter Data Mirror the European North–South Family Ties Divide? A Comparative Analysis of Tweets About Family"
+  year: 2024
+  categories: [Migration and family, Digital society]
+  kind: Article
+  lead: true
+  authors: "**Gil-Clavel, S.**, & Mulder, C. H."
+  venue: "Population Research and Policy Review, 43(4), 48"
+  url: "https://doi.org/10.1007/s11113-024-09891-6"
+  selected: true
+- title: "Where have Ukrainian refugees gone? Identifying potential settlement areas across European regions integrating digital and traditional geographic data"
+  year: 2024
+  categories: [Migration and family, Methods]
+  kind: Article
+  authors: "González-Leonardo, M., Neville, R., **Gil-Clavel, S.**, & Rowe, F."
+  venue: "Population, Space and Place, e2790"
+  url: "https://doi.org/10.1002/psp.2790"
+- title: "Interrelated Climate Change Adaptation Measures and Factors"
+  year: 2024
+  categories: [Climate]
+  kind: Dataset
+  lead: true
+  authors: "**Gil-Clavel, S.**, & Filatova, T."
+  venue: "DANS Data Station Social Sciences and Humanities"
+  url: "https://doi.org/10.17026/SS/PYZCXK"
+- title: "Migration Policies and Immigrants’ Language Acquisition in EU-15: Evidence from Twitter"
+  year: 2023
+  categories: [Migration and family, Digital society]
+  kind: Article
+  lead: true
+  authors: "**Gil-Clavel, S.**, Grow, A., & Bijlsma, M. J."
+  venue: "Population and Development Review"
+  url: "https://doi.org/10.1111/padr.12574"
+  selected: true
+- title: "Using Natural Language Processing and Networks to Automate Structured Literature Reviews: An Application to Farmers Climate Change Adaptation"
+  year: 2023
+  categories: [Climate, Methods]
+  kind: Preprint
+  lead: true
+  authors: "**Gil-Clavel, S.**, & Filatova, T."
+  venue: "arXiv"
+  url: "https://doi.org/10.48550/arXiv.2306.09737"
+- title: "Studying Social Interactions Using Digital Trace Data: The Cases of Older Adults, Migrants, and Family Ties"
+  year: 2023
+  categories: [Digital society, Migration and family]
+  kind: PhD thesis
+  lead: true
+  authors: "**Gil-Clavel, S.**"
+  venue: "University of Groningen"
+  url: "https://doi.org/10.33612/diss.688253059"
+- title: "Digital and computational demography"
+  year: 2023
+  categories: [Methods, Digital society]
+  kind: Book chapter
+  authors: "Kashyap, R., Rinderknecht, R. G., Akbaritabar, A., Alburez-Gutierrez, D., **Gil-Clavel, S.**, Grow, A., Kim, J., et al."
+  venue: "Research Handbook on Digital Sociology, pp. 48–86. Edward Elgar"
+  url: "https://doi.org/10.4337/9781789906769"
+- title: "Is Facebook’s Advertising Data Accurate Enough for Use in Social Science Research? Insights from a Cross-National Online Survey"
+  year: 2022
+  categories: [Methods, Digital society]
+  kind: Article
+  authors: "Grow, A., Perrotta, D., Del Fava, E., Cimentada, J., Rampazzo, F., **Gil-Clavel, S.**, Zagheni, E., Flores, R. D., Ventura, I., & Weber, I."
+  venue: "Journal of the Royal Statistical Society Series A, 185(S2), S343–S363"
+  url: "https://doi.org/10.1111/rssa.12948"
+- title: "Close social networks among older adults: The online and offline perspectives"
+  year: 2021
+  categories: [Digital society]
+  kind: Article
+  lead: true
+  authors: "**Gil-Clavel, S.**, Zagheni, E., & Bordone, V."
+  venue: "Population Research and Policy Review"
+  url: "https://doi.org/10.1007/s11113-021-09682-3"
+- title: "Differential impact of physical distancing strategies on social contacts relevant for the spread of SARS-CoV-2: Evidence from a cross-national online survey, March–April 2020"
+  year: 2021
+  categories: [Digital society, Methods]
+  kind: Article
+  authors: "Del Fava, E., Cimentada, J., Perrotta, D., Grow, A., Rampazzo, F., **Gil-Clavel, S.**, & Zagheni, E."
+  venue: "BMJ Open, 11(10), e050651"
+  url: "https://doi.org/10.1136/bmjopen-2021-050651"
+- title: "Behaviours and attitudes in response to the COVID-19 pandemic: Insights from a cross-national Facebook survey"
+  year: 2021
+  categories: [Digital society, Methods]
+  kind: Article
+  authors: "Perrotta, D., Grow, A., Rampazzo, F., Cimentada, J., Del Fava, E., **Gil-Clavel, S.**, & Zagheni, E."
+  venue: "EPJ Data Science, 10, 17"
+  url: "https://doi.org/10.1140/epjds/s13688-021-00270-1"
+- title: "Addressing Public Health Emergencies via Facebook Surveys: Advantages, Challenges, and Practical Considerations"
+  year: 2020
+  categories: [Methods, Digital society]
+  kind: Article
+  authors: "Grow, A., Perrotta, D., Del Fava, E., Cimentada, J., Rampazzo, F., **Gil-Clavel, S.**, & Zagheni, E."
+  venue: "Journal of Medical Internet Research, 22(12)"
+  url: "https://doi.org/10.2196/20653"
+- title: "Demographic Differentials in Facebook Usage around the World"
+  year: 2019
+  categories: [Digital society]
+  kind: Conference paper
+  lead: true
+  authors: "**Gil-Clavel, S.**, & Zagheni, E."
+  venue: "Proceedings of the International AAAI Conference on Web and Social Media, 13, 647–650"
+  url: "https://doi.org/10.1609/icwsm.v13i01.3263"
+- title: "Demography in the Digital Era: New Data Sources for Population Research"
+  year: 2019
+  categories: [Methods, Digital society]
+  kind: Book chapter
+  authors: "Alburez-Gutierrez, D., Zagheni, E., Aref, S., **Gil-Clavel, S.**, Grow, A., & Negraia, D. V."
+  venue: "Smart Statistics for Smart Applications: Book of Short Papers SIS2019. Pearson"
+  url: "https://doi.org/10.31235/osf.io/24jp7"

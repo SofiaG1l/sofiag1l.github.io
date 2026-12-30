@@ -1,0 +1,7 @@
+{{ define "main" }}{{ partial "head.html" . }}
+{{ $posts := .RegularPages.ByDate.Reverse }}{{ $cats := slice }}{{ range $posts }}{{ $cats = union $cats .Params.categories }}{{ end }}
+<div class="wrap">
+{{ partial "filter.html" $cats }}
+<ul class="posts">{{ range $posts }}{{ partial "post-card.html" . }}{{ end }}</ul>
+</div>
+{{ partial "filter-script.html" . }}{{ end }}

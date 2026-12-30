@@ -1,0 +1,7 @@
+{{ define "main" }}{{ partial "head.html" . }}
+{{ $projects := .RegularPages.ByWeight }}{{ $cats := slice }}{{ range $projects }}{{ $cats = union $cats .Params.categories }}{{ end }}
+<div class="wrap">
+{{ partial "filter.html" $cats }}
+<ul class="posts">{{ range $projects }}{{ partial "post-card.html" . }}{{ end }}</ul>
+</div>
+{{ partial "filter-script.html" . }}{{ end }}

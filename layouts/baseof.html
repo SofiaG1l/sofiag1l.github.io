@@ -1,0 +1,33 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{{ if .IsHome }}{{ site.Title }}{{ else }}{{ .Title }} | {{ site.Title }}{{ end }}</title>
+<meta name="description" content="{{ with .Params.lead }}{{ . }}{{ else }}{{ with .Params.blurb }}{{ . }}{{ else }}{{ site.Params.description }}{{ end }}{{ end }}">
+<link rel="canonical" href="{{ .Permalink }}">
+<link rel="icon" href="{{ "favicon.svg" | relURL }}" type="image/svg+xml">
+<link rel="preload" href="{{ "fonts/archivo.woff2" | relURL }}" as="font" type="font/woff2" crossorigin>
+{{ with resources.Get "css/main.css" | minify | fingerprint }}<link rel="stylesheet" href="{{ .RelPermalink }}" integrity="{{ .Data.Integrity }}">{{ end }}
+</head>
+<body{{ if .IsHome }} class="home"{{ end }}>
+<a class="skip" href="#main">Skip to content</a>
+<header class="wrap top">
+  <a class="name" href="{{ "/" | relURL }}"><img src="{{ "logo.svg" | relURL }}" width="45" height="40" alt="">Sofia Gil-Clavel</a>
+  <nav aria-label="Main">
+    {{ $page := . }}{{ range site.Menus.main }}<a href="{{ .URL }}"{{ if or ($page.IsMenuCurrent "main" .) (eq $page.Section (strings.Trim .PageRef "/")) }} aria-current="page"{{ end }}>{{ .Name }}</a>{{ end }}
+  </nav>
+</header>
+<main id="main">{{ block "main" . }}{{ end }}</main>
+<footer>
+  <div class="wrap foot">
+    <div>
+      <p class="big"><a href="mailto:{{ site.Params.email }}">{{ site.Params.email }}</a></p>
+      <p>Communication Science Department, Vrije Universiteit Amsterdam</p>
+    </div>
+    <p class="links">{{ partial "profiles.html" . }}</p>
+  </div>
+  <p class="wrap small">© {{ now.Year }} Sofia Gil-Clavel.</p>
+</footer>
+</body>
+</html>

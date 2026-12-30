@@ -1,0 +1,50 @@
+{{ define "main" }}
+<section class="wrap hero">
+  <div>
+    <h1>Sofia <span class="nb">Gil-Clavel</span></h1>
+    <p class="role">{{ .Params.role | markdownify }}</p>
+    <p>{{ .Params.intro }}</p>
+    <p class="actions"><a class="btn" href="{{ "publications/" | relURL }}">Read my publications</a><a class="btn alt" href="{{ "cv/" | relURL }}">See my CV</a></p>
+    <p class="links">{{ partial "profiles.html" . }}</p>
+  </div>
+  <figure class="portrait">
+    {{ with site.Params.portrait }}{{ with resources.Get . }}{{ $img := .Fill "960x1120 center webp" }}<img src="{{ $img.RelPermalink }}" width="960" height="1120" alt="Portrait of Sofia Gil-Clavel">{{ end }}{{ else }}{{ partial "flowers.html" . }}<figcaption>Photo to come</figcaption>{{ end }}
+  </figure>
+</section>
+
+<section class="wrap projects">
+  <h2>Current projects</h2>
+  <div class="cards">
+  {{ range (where (where site.RegularPages "Section" "research") "Params.featured" true).ByWeight }}
+    <article>{{ if partial "has-thumbnail.html" . }}<a href="{{ .RelPermalink }}" tabindex="-1" aria-hidden="true" class="art">{{ partial "thumbnail.html" . }}</a>{{ end }}
+      <h3><a href="{{ .RelPermalink }}">{{ .Title }}</a></h3><p>{{ .Params.blurb }}</p></article>
+  {{ end }}
+  </div>
+  <p><a href="{{ "research/" | relURL }}">All research projects</a></p>
+</section>
+
+<section class="dark"><div class="wrap">
+  <h2>From social media data to climate and AI</h2>
+  <p>Each dot is a publication, working paper, dataset or game, shown under its main category. Select one to find it in the list.</p>
+  {{ partial "timeline.html" . }}
+</div></section>
+
+<section class="wrap split">
+  <h2>Selected publications</h2>
+  <div><ul class="pubs">{{ range where (partial "publications.html" .) "selected" true }}{{ partial "pub.html" (merge . (dict "showYear" true)) }}{{ end }}</ul>
+  <p><a href="{{ "publications/" | relURL }}">All publications</a></p></div>
+</section>
+
+<section class="event"><div class="wrap split">
+  <div><h2>Societal and Environmental Risks of AI</h2><p>Symposium, 12 November 2026<br>Vrije Universiteit Amsterdam</p></div>
+  <div>
+    <p>SER-AI asked what the use of AI does to democracy, human cognition and the environment. I organised it with Klervie Toczé and Gabriella Bollici Moreno.</p>
+    <ul>
+      <li><strong>Keynote:</strong> Felienne Hermans, “AI is the future, but whose?”</li>
+      <li><strong>Panel:</strong> Emma Beauxis-Aussalet, Pascal Koenig and Vincenzo Stoico</li>
+      <li><strong>Workshops:</strong> measuring AI energy use, sufficiency in computing, and serious games for AI-risk awareness</li>
+    </ul>
+    <p><a href="https://sites.google.com/vu.nl/ser-ai">See the full programme</a></p>
+  </div>
+</div></section>
+{{ end }}

@@ -1,0 +1,3 @@
+{{- /* Category names as links to a filtered section. Input: dict "names" "where" "base" */ -}}
+{{- $ids := partial "cat-ids.html" . -}}{{- $base := .base -}}
+<p class="meta">{{ range $i, $n := .names }}{{ if $i }}, {{ end }}<a href="{{ $base }}#{{ index $ids $i }}">{{ $n }}</a>{{ end }}</p>
