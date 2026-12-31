@@ -9,9 +9,11 @@ featured: true
 thumbnail: https://plus.unsplash.com/premium_photo-1779732431091-9576e77923f3?q=80&w=704&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=NHwxMjA3fDA%3D
 facts:
   - [Regions, Western Europe and Latin America]
-  - [Presented at, "ETMAAL 2026, COMPTEXT 2026 and ODISSEI 2025"]
+  - [Presented at, "ETMAAL 2026, COMPTEXT 2026, and ODISSEI 2025"]
 ---
-Climate change is a global problem, but it isn't told as one story. This project compares climate change narratives in Western European and Latin American countries.
+
+Climate change is a global problem, but it isn't told as one story. This project 
+compares climate change narratives in Western European and Latin American countries.
 
 Recent presentations look at Mexico:
 
