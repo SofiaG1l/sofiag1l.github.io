@@ -10,8 +10,11 @@ facts:
   - [Role, Principal investigator]
   - [Funding, "ASI Seed Money, €10,000 (2026)"]
 ---
-*But How Are They Related? GenAI Development and its Planetary Costs* is a new project to build a serious game about the environmental side of generative AI.
 
-It connects to the [SER-AI symposium](https://sites.google.com/vu.nl/ser-ai) on the societal and environmental risks of AI, which I co-organised in November 2026.
+*But How Are They Related? GenAI Development and its Planetary Costs* is a new 
+project to build a serious game about the environmental side of generative AI.
+
+It connects to the [SER-AI symposium](https://sites.google.com/vu.nl/ser-ai) on 
+the societal and environmental risks of AI, which I co-organised in November 2026.
 
 *Thumbnail: photo by [Getty Images](https://unsplash.com/@gettyimages) on [Unsplash](https://unsplash.com/photos/hand-reaching-for-globe-water-cooler-zq_Q01mG5mQ).*
