@@ -10,6 +10,7 @@ facts:
   - [Article, "[Media and Communication, 14, 12195](https://doi.org/10.17645/mac.12195) (2026, open access)"]
   - [Working paper, "[SocArXiv](https://osf.io/preprints/socarxiv/b6jsr_v1) (2026)"]
   - [Code, "[AmCAT on GitHub](https://github.com/ccs-amsterdam/amcat4)"]
+  - [Podcast, "[#aBitOfCCS - Building Research Infrastructure and AmCAT](https://poddtoppen.se/podcast/1587936026/what-is-it-about-computational-communication-science/abitofccs-on-building-research-infrastructure-and-amcat-with-sofia-gil-clavel-hosted-by-jana-bernhard-harrer)"]
 publications:
   - title: "Monitoring Electoral Democracy: Discovering and Reusing Text and Multimedia Data for Political Communication Research"
     year: 2026
